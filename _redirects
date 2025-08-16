@@ -1,0 +1,10 @@
+# This is the file for Cloudflare Pages redirects.
+
+# Redirect HTTP to HTTPS (Cloudflare handles this automatically, but this is how you'd do it)
+# http://yourdomain.com/* https://yourdomain.com/:splat 301
+
+# Example of redirecting a page
+/old-menu /#menu 301
+
+# Example of a rewrite (the URL in the browser doesn't change)
+/burgers /#menu

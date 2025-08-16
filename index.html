@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers - Delicious Fast Food</title>
+    <meta name="description" content="Checkers offers the most delicious fast food in town. From juicy burgers to crispy wings, we've got your cravings covered.">
+    <meta name="keywords" content="Checkers, fast food, burgers, wings, restaurant">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Checkers - Delicious Fast Food">
+    <meta property="og:description" content="Checkers offers the most delicious fast food in town. From juicy burgers to crispy wings, we've got your cravings covered.">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Checkers - Delicious Fast Food">
+    <meta name="twitter:description" content="Checkers offers the most delicious fast food in town.">
+    
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#FF4500">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Custom Properties - Updated Colors */
+:root {
+    --primary-color: #E74C3C;      /* Vibrant Red */
+    --secondary-color: #2ECC71;    /* Emerald Green */
+    --dark-color: #2C3E50;        /* Dark Navy Blue */
+    --light-color: #ECF0F1;        /* Light Gray */
+    --accent-color: #F39C12;       /* Orange Yellow */
+    --text-color: #34495E;         /* Darker Gray Blue */
+    --transition: all 0.3s ease;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Urbanist', sans-serif;
+    background-color: var(--dark-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+h3 {
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background-color: #C0392B; /* Darker red */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Header Styles */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(44, 62, 80, 0.95); /* Darker navy blue with transparency */
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links a {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--light-color); /* Navigation links color */
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* UPDATED IMAGE URL */
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80') no-repeat center center/cover;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 0 2rem;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--light-color);
+}
+
+/* About Section */
+#about {
+    background-color: rgba(46, 204, 113, 0.1); /* Lighter green tint */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-text {
+    flex: 1;
+    color: var(--light-color); 
+}
+
+.about-image {
+    flex: 1;
+    text-align: center;
+}
+
+.about-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Menu Section */
+#menu {
+    background-color: rgba(231, 76, 60, 0.1); /* Lighter red tint */
+}
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.category-btn {
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--light-color); 
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 600;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.menu-item {
+    background-color: var(--light-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    display: none;
+    color: var(--text-color);
+}
+
+.menu-item.active {
+    display: block;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.menu-item h3 {
+    margin-bottom: 0;
+}
+
+.menu-item .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.menu-item p {
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+/* Promotions Section */
+#promotions {
+    background-color: rgba(46, 204, 113, 0.1); /* Lighter green tint */
+}
+
+.promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.promotion-card {
+    background-color: var(--light-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.promotion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.promotion-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.promotion-content {
+    padding: 1.5rem;
+    color: var(--text-color);
+}
+
+.promotion-content h3 {
+    margin-bottom: 0.5rem;
+}
+
+.promotion-content .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.promotion-content .original-price {
+    text-decoration: line-through;
+    color: #95A5A6; /* A slightly darker gray for original price */
+    margin-right: 0.5rem;
+}
+
+/* Contact Section */
+#contact {
+    background-color: rgba(46, 204, 113, 0.1); /* Lighter green tint */
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.contact-info {
+    background-color: var(--light-color);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    color: var(--text-color);
+}
+
+.contact-info h3 {
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-right: 1rem;
+    width: 20px;
+}
+
+.map-container {
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Footer */
+footer {
+    background-color: rgba(44, 62, 80, 0.9); /* Darker navy blue with transparency */
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--light-color);
+}
+
+.social-links {
+    margin-bottom: 1.5rem;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    margin: 0 0.5rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(44, 62, 80, 0.95);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .menu-items {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#hero" class="logo">CHECKERS</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#promotions">Promotions</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>CHECKERS</h1>
+            <p>The most delicious fast food in town, crafted with passion and served with a smile!</p>
+            <a href="#menu" class="btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Menu</h2>
+            </div>
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="burgers">Burgers</button>
+                <button class="category-btn" data-category="wraps">Wraps</button>
+                <button class="category-btn" data-category="wings">Wings</button>
+                <button class="category-btn" data-category="sides">Sides</button>
+                <button class="category-btn" data-category="beverages">Beverages</button>
+            </div>
+            <div class="menu-items">
+                <!-- Burgers -->
+                <div class="menu-item active" data-category="burgers">
+                    <div class="menu-item-header">
+                        <h3>The Classic Checkers Burger</h3>
+                        <span class="price">GHS 55.00</span>
+                    </div>
+                    <p>Our signature beef patty with fresh lettuce, tomato, pickles, onions, and our special Checkers sauce.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="burgers">
+                    <div class="menu-item-header">
+                        <h3>Double Cheese Burger</h3>
+                        <span class="price">GHS 68.00</span>
+                    </div>
+                    <p>Two beef patties with double cheese, lettuce, tomato, pickles, and our secret sauce.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="burgers">
+                    <div class="menu-item-header">
+                        <h3>Bacon Deluxe Burger</h3>
+                        <span class="price">GHS 75.00</span>
+                    </div>
+                    <p>Beef patty topped with crispy bacon, cheddar cheese, lettuce, tomato, and BBQ sauce.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="burgers">
+                    <div class="menu-item-header">
+                        <h3>Spicy Jalapeño Burger</h3>
+                        <span class="price">GHS 62.00</span>
+                    </div>
+                    <p>Beef patty with pepper jack cheese, jalapeños, lettuce, and spicy chipotle sauce.</p>
+                </div>
+                
+                <!-- Wraps -->
+                <div class="menu-item active" data-category="wraps">
+                    <div class="menu-item-header">
+                        <h3>Chicken Caesar Wrap</h3>
+                        <span class="price">GHS 52.00</span>
+                    </div>
+                    <p>Grilled chicken breast with romaine lettuce, parmesan cheese, and Caesar dressing in a flour tortilla.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="wraps">
+                    <div class="menu-item-header">
+                        <h3>BBQ Chicken Wrap</h3>
+                        <span class="price">GHS 52.00</span>
+                    </div>
+                    <p>Tender chicken with BBQ sauce, lettuce, tomatoes, and onions in a flour tortilla.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="wraps">
+                    <div class="menu-item-header">
+                        <h3>Veggie Wrap</h3>
+                        <span class="price">GHS 49.00</span>
+                    </div>
+                    <p>Fresh vegetables including lettuce, tomatoes, cucumbers, bell peppers, and hummus in a whole wheat tortilla.</p>
+                </div>
+                
+                <!-- Wings -->
+                <div class="menu-item active" data-category="wings">
+                    <div class="menu-item-header">
+                        <h3>Classic Wings Pack</h3>
+                        <span class="price">GHS 68.00</span>
+                    </div>
+                    <p>6 crispy chicken wings tossed in your choice of sauce: BBQ, Buffalo, or Honey Garlic.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="wings">
+                    <div class="menu-item-header">
+                        <h3>Spicy Wings Pack</h3>
+                        <span class="price">GHS 74.00</span>
+                    </div>
+                    <p>6 spicy chicken wings with our signature hot sauce, served with celery and blue cheese dip.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="wings">
+                    <div class="menu-item-header">
+                        <h3>Wings Bonanza</h3>
+                        <span class="price">GHS 118.00</span>
+                    </div>
+                    <p>12 wings with a mix of our most popular sauces, served with fries and dips.</p>
+                </div>
+                
+                <!-- Sides -->
+                <div class="menu-item active" data-category="sides">
+                    <div class="menu-item-header">
+                        <h3>Crispy Fries</h3>
+                        <span class="price">GHS 25.00</span>
+                    </div>
+                    <p>Golden crispy fries, perfectly salted and served hot.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="sides">
+                    <div class="menu-item-header">
+                        <h3>Onion Rings</h3>
+                        <span class="price">GHS 28.00</span>
+                    </div>
+                    <p>Crispy battered onion rings served with our special dipping sauce.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="sides">
+                    <div class="menu-item-header">
+                        <h3>Mozzarella Sticks</h3>
+                        <span class="price">GHS 34.00</span>
+                    </div>
+                    <p>6 pieces of breaded mozzarella cheese, fried until golden and served with marinara sauce.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="sides">
+                    <div class="menu-item-header">
+                        <h3>Side Salad</h3>
+                        <span class="price">GHS 31.00</span>
+                    </div>
+                    <p>Fresh mixed greens with tomatoes, cucumbers, and your choice of dressing.</p>
+                </div>
+                
+                <!-- Beverages -->
+                <div class="menu-item active" data-category="beverages">
+                    <div class="menu-item-header">
+                        <h3>Soft Drinks</h3>
+                        <span class="price">GHS 15.00</span>
+                    </div>
+                    <p>Coca-Cola, Diet Coke, Sprite, Fanta, and other fountain drinks.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="beverages">
+                    <div class="menu-item-header">
+                        <h3>Fresh Lemonade</h3>
+                        <span class="price">GHS 21.00</span>
+                    </div>
+                    <p>Refreshing homemade lemonade, served cold over ice.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="beverages">
+                    <div class="menu-item-header">
+                        <h3>Iced Tea</h3>
+                        <span class="price">GHS 18.00</span>
+                    </div>
+                    <p>Freshly brewed iced tea, sweetened or unsweetened.</p>
+                </div>
+                
+                <div class="menu-item active" data-category="beverages">
+                    <div class="menu-item-header">
+                        <h3>Bottled Water</h3>
+                        <span class="price">GHS 12.00</span>
+                    </div>
+                    <p>Purified bottled water.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Special Offers</h2>
+            </div>
+            <div class="promotions-grid">
+                <div class="promotion-card">
+                    <!-- UPDATED IMAGE URL -->
+                    <div class="promotion-image" style="background-image: url('https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="promotion-content">
+                        <h3>Wings Pack Combo</h3>
+                        <div class="price">
+                            <span class="original-price">GHS 93.00</span>
+                            <span>GHS 81.00</span>
+                        </div>
+                        <p>6 wings with your choice of sauce, crispy fries, and a soft drink. Save 13%!</p>
+                    </div>
+                </div>
+                
+                <div class="promotion-card">
+                    <!-- UPDATED IMAGE URL -->
+                    <div class="promotion-image" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="promotion-content">
+                        <h3>Double Burger Meal</h3>
+                        <div class="price">
+                            <span class="original-price">GHS 93.00</span>
+                            <span>GHS 78.00</span>
+                        </div>
+                        <p>Double cheese burger with fries and a drink. Perfect for big appetites!</p>
+                    </div>
+                </div>
+                
+                <div class="promotion-card">
+                    <!-- UPDATED IMAGE URL -->
+                    <div class="promotion-image" style="background-image: url('https://images.unsplash.com/photo-1626078299513-4e4b588357d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="promotion-content">
+                        <h3>Family Feast</h3>
+                        <div class="price">
+                            <span class="original-price">GHS 250.00</span>
+                            <span>GHS 220.00</span>
+                        </div>
+                        <p>2 burgers, 12 wings, large fries, onion rings, and 4 drinks. Great for sharing!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>At Checkers, we believe that great food starts with great ingredients. Since our founding, we've been committed to serving the highest quality fast food made from fresh, locally sourced ingredients.</p>
+                    <p>Our chefs work tirelessly to create mouth-watering burgers, crispy wings, and delicious sides that keep our customers coming back for more. We take pride in our fast service, friendly atmosphere, and most importantly, the amazing flavors that define Checkers.</p>
+                    <p>Whether you're grabbing a quick lunch or enjoying dinner with friends, Checkers is the perfect destination for satisfying your cravings with bold, delicious flavors that will leave you wanting more.</p>
+                </div>
+                <div class="about-image">
+                    <!-- UPDATED IMAGE URL -->
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Chef preparing food">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Find Us</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Food Street, Foodville, FC 12345</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+1234567890">(123) 456-7890</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@checkers.com">info@checkers.com</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 10:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Sat-Sun: 11:00 AM - 11:00 PM</span>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.124520437658!2d-0.1322433252537819!3d5.695142994286637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf82de29aed265%3A0x50bf1d49632ffa64!2sCheckers%20Restaurant!5e0!3m2!1sen!2sgh!4v1755380887570!5m2!1sen!2sgh" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://facebook.com/checkers" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/checkers" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com/checkers" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com/checkers" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Checkers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Menu Category Filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                
+                menuItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Add shadow to header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
